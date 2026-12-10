@@ -24,4 +24,6 @@ export type Scene = {
   clip?: {src: string; startSec: number; volume: number}
 }
 
-export type Timeline = {fps: number; totalFrames: number; title: string; scenes: Scene[]}
+export type Thumbnail = {lines: string[]; shot: string}
+
+export type Timeline = {fps: number; totalFrames: number; title: string; scenes: Scene[]; thumbnail?: Thumbnail | null}

@@ -79,14 +79,14 @@ await r.shot('font-karaoke', {styles: page.getByText('Karaoke highlight').first(
 // 9. 背景图
 await page.getByRole('button', {name: 'Picture', exact: true}).first().click()
 await r.shot('picture', {library: page.getByRole('button', {name: /Library/}).first()})
-// 点资料库第 7 张（日落）
+// 点资料库第一行第一张（深色山景，歌词看得清）
 const libImgs = page.locator('button:has(img)')
 const count = await libImgs.count()
 log('library buttons', count)
 let picked = null
 for (let i = 0; i < count; i++) {
   const b = await libImgs.nth(i).boundingBox()
-  if (b && b.x > 1500 && b.x < 1720 && b.y > 500 && b.y < 640) { picked = libImgs.nth(i); break }
+  if (b && b.x > 1180 && b.x < 1370 && b.y > 360 && b.y < 510) { picked = libImgs.nth(i); break }
 }
 if (picked) {
   await r.shot('picture-pick', {pick: picked})

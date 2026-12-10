@@ -32,9 +32,19 @@ const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
           <Audio src={staticFile(scene.voice)} />
         </Sequence>
       )}
-      <Captions captions={scene.captions} />
+      <Captions captions={scene.captions} top={captionOnTop(scene)} />
     </AbsoluteFill>
   )
+}
+
+// 放大后目标落在画面下方时，字幕挪到上面，免得挡住
+function captionOnTop(scene: Scene) {
+  if (scene.kind !== 'shot' || !scene.target) return false
+  const z = scene.zoom ?? 1
+  const cy = center(scene.target)[1]
+  const oy = Math.min(Math.max(cy, 200), 880)
+  const bottom = oy + (scene.target[1] + scene.target[3] - oy) * z
+  return bottom > 860
 }
 
 const ShotView: React.FC<{scene: Scene}> = ({scene}) => {
@@ -137,7 +147,7 @@ const TitleView: React.FC<{scene: Scene}> = ({scene}) => {
           <Img src={staticFile('brand/icon.png')} style={{width: 72, height: 72}} />
           <span style={{fontSize: 40, fontWeight: 800}}>LyricVideoMaker</span>
         </div>
-        <div style={{fontSize: outro ? 84 : 92, fontWeight: 800, lineHeight: 1.1}}>{scene.title}</div>
+        <div style={{fontSize: outro ? 84 : 88, fontWeight: 800, lineHeight: 1.1, textWrap: 'balance'} as React.CSSProperties}>{scene.title}</div>
         {scene.subtitle && (
           <div
             style={{
@@ -157,12 +167,12 @@ const TitleView: React.FC<{scene: Scene}> = ({scene}) => {
   )
 }
 
-const Captions: React.FC<{captions: Caption[]}> = ({captions}) => {
+const Captions: React.FC<{captions: Caption[]; top?: boolean}> = ({captions, top}) => {
   const f = useCurrentFrame()
   const cur = captions.find((c) => f >= c.from && f < c.from + c.frames)
   if (!cur) return null
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 54}}>
+    <AbsoluteFill style={{justifyContent: top ? 'flex-start' : 'flex-end', alignItems: 'center', paddingBottom: 54, paddingTop: 54}}>
       <div
         style={{
           maxWidth: 1500,

@@ -66,7 +66,10 @@ for (const s of script.scenes) {
 }
 
 const totalFrames = from
-const timeline = {fps: FPS, totalFrames, title: script.youtube.title, scenes}
+const th = script.thumbnail
+const thumbStep = th && (steps[th.shot] || steps[th.fallbackShot])
+const thumbnail = th && thumbStep ? {lines: th.lines, shot: thumbStep.file} : null
+const timeline = {fps: FPS, totalFrames, title: script.youtube.title, scenes, thumbnail}
 
 // YouTube 章节要求：第一个在 0:00、至少 3 个、每段至少 10 秒；太短的段并到前一段
 const ch = []

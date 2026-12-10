@@ -56,7 +56,7 @@ jobs:
       - name: Render
         run: |
           npx remotion render src/index.ts Tutorial "out/$V/$V.mp4" --props="out/$V/props.json" --codec=h264 --crf=18
-          npx remotion still src/index.ts Tutorial "out/$V/thumbnail.png" --props="out/$V/props.json" --frame=45
+          npx remotion still src/index.ts Thumbnail "out/$V/thumbnail.png" --props="out/$V/props.json"
 
       - name: Preview frames (one every 4s)
         run: |

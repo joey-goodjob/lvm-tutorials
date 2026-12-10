@@ -31,6 +31,19 @@ export async function recorder(video) {
   const t0 = Date.now()
   const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a)
 
+  // 截图前藏掉：示例视频（别人的歌）及其说明、评分条。用 display:none，位置在藏完之后再量
+  async function clean() {
+    await page.evaluate(() => {
+      const hide = (el) => el && (el.style.display = 'none')
+      for (const f of document.querySelectorAll('figure')) if (/style reference/i.test(f.textContent || '')) hide(f)
+      for (const p of document.querySelectorAll('p')) if (/^Example video only/.test((p.textContent || '').trim())) hide(p)
+      for (const el of document.querySelectorAll('div, section, aside')) {
+        const t = el.textContent || ''
+        if (t.includes('How was your experience') && t.length < 220) hide(el)
+      }
+    })
+  }
+
   async function box(locator) {
     const b = await locator.boundingBox().catch(() => null)
     return b ? [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)] : null
@@ -45,6 +58,8 @@ export async function recorder(video) {
     // targets: {名字: locator}；名字在 script.json 里用来指定光标去哪
     async shot(name, targets = {}, {settle = 900} = {}) {
       await page.waitForTimeout(settle)
+      await clean()
+      await page.waitForTimeout(150)
       const file = `shots/${name}.png`
       const boxes = {}
       for (const [k, loc] of Object.entries(targets)) {

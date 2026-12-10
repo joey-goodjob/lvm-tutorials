@@ -3,44 +3,169 @@
   "youtube": {
     "title": "How to Make a Lyric Video in 3 Minutes (Free, No Editing Skills)",
     "description": "Turn any song into a lyric video in about three minutes with LyricVideoMaker: upload your song, let it time every lyric to the music, pick a style and background, then export an MP4 for YouTube, TikTok, Reels or Shorts.\n\nTry it free: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=tutorial-01\n\nWhat you'll learn:\n- Upload an MP3, WAV, M4A or video file (or paste a Suno link)\n- Trim the song to the part you want\n- Auto-transcribe and time every lyric word\n- Fix lyrics, change font, style and background\n- Switch to 9:16 for TikTok, Reels and Shorts\n- Export and download your MP4\n\nSong in this video: \"Blue Ticket Stub\", made with Suno.",
-    "tags": ["lyric video", "how to make a lyric video", "lyric video maker", "lyric video generator", "make lyric video online", "suno lyric video", "free lyric video maker", "lyricvideomaker", "music video tutorial", "karaoke video"],
+    "tags": [
+      "lyric video",
+      "how to make a lyric video",
+      "lyric video maker",
+      "lyric video generator",
+      "make lyric video online",
+      "suno lyric video",
+      "free lyric video maker",
+      "lyricvideomaker",
+      "music video tutorial",
+      "karaoke video"
+    ],
     "category": "Howto & Style",
     "language": "en"
   },
   "scenes": [
-    {"id": "intro", "kind": "title", "title": "How to Make a Lyric Video in 3 Minutes", "subtitle": "Upload · Auto-sync lyrics · Style · Export", "chapter": "Intro",
-     "say": "Here's how to turn your song into a lyric video in about three minutes, with LyricVideoMaker."},
-    {"id": "upload", "shot": "create", "target": "upload", "zoom": 1.35, "chapter": "Upload your song",
-     "say": "Open the Create page and click Upload song. MP3, WAV, M4A, or even a video file, up to one hundred megabytes."},
-    {"id": "suno", "shot": "create", "target": "suno", "zoom": 1.35, "click": false,
-     "say": "Made your song on Suno? You can paste the song link here instead."},
-    {"id": "trim", "shot": "uploaded", "target": "wave", "zoom": 1.3, "click": false,
-     "say": "Once it's uploaded, you can trim the song. Drag the handles on the waveform,"},
-    {"id": "trim-end", "shot": "trimmed", "target": "end", "zoom": 1.5,
-     "say": "or type an exact start and end time. Here, we keep the first sixty seconds."},
-    {"id": "generate", "shot": "generate", "target": "generate", "zoom": 1.4, "chapter": "Generate the preview",
-     "say": "Then click Generate Preview. It costs twenty credits."},
-    {"id": "preparing", "shot": "preparing", "target": "steps", "zoom": 1.15, "click": false,
-     "say": "LyricVideoMaker now transcribes your lyrics and times every word to the music. You can even close the page. It keeps working in the background."},
-    {"id": "editor", "shot": "editor", "target": null, "chapter": "Edit lyrics and style",
-     "say": "About a minute later, your editor opens. The preview is on the left, and the timeline is at the bottom."},
-    {"id": "lyrics", "shot": "lyrics", "target": "scene", "zoom": 1.3,
-     "say": "Every lyric line is on the right. Click a line to fix a word, or nudge its timing."},
-    {"id": "font", "shot": "font", "target": "styles", "zoom": 1.25, "fallbackShot": "font",
-     "say": "In the Font tab, pick a lyric style, like Karaoke highlight, and set the typeface, color, and size."},
-    {"id": "font-result", "shot": "font-karaoke", "target": null, "hold": 2.5},
-    {"id": "picture", "shot": "picture-pick", "fallbackShot": "picture", "target": "pick", "zoom": 1.25,
-     "say": "In the Picture tab, choose a background from the library, or upload your own."},
-    {"id": "picture-result", "shot": "picture-done", "fallbackShot": "picture", "target": null, "hold": 2.5},
-    {"id": "vertical", "shot": "vertical", "target": "ratio", "zoom": 1.3,
-     "say": "Need a version for TikTok, Reels, or Shorts? Switch to nine by sixteen."},
-    {"id": "export", "shot": "export", "target": "export", "zoom": 1.45, "chapter": "Export and download",
-     "say": "When you're happy with it, click Export video."},
-    {"id": "download", "shot": "exported", "target": "download", "zoom": 1.35,
-     "say": "A minute or two later, your MP4 is ready. Download it from the Exports tab."},
-    {"id": "result", "kind": "clip", "clip": {"src": "result.mp4", "startSec": 12.5, "seconds": 10, "volume": 0.9}, "chapter": "The result",
-     "say": "And here's the result."},
-    {"id": "outro", "kind": "outro", "title": "Make your lyric video free", "subtitle": "lyricvideomaker.app",
-     "say": "Try it free at lyricvideomaker dot app. The link is in the description."}
-  ]
+    {
+      "id": "intro",
+      "kind": "title",
+      "title": "How to Make a Lyric Video in 3 Minutes",
+      "subtitle": "Upload · Auto-sync lyrics · Style · Export",
+      "chapter": "Intro",
+      "say": "Here's how to turn your song into a lyric video in about three minutes, with LyricVideoMaker."
+    },
+    {
+      "id": "upload",
+      "shot": "create",
+      "target": "upload",
+      "zoom": 1.35,
+      "chapter": "Upload your song",
+      "say": "Open the Create page and click Upload song. MP3, WAV, M4A, or even a video file, up to one hundred megabytes."
+    },
+    {
+      "id": "suno",
+      "shot": "create",
+      "target": "suno",
+      "zoom": 1.35,
+      "click": false,
+      "say": "Made your song on Suno? You can paste the song link here instead."
+    },
+    {
+      "id": "trim",
+      "shot": "uploaded",
+      "target": "wave",
+      "zoom": 1.3,
+      "click": false,
+      "say": "Once it's uploaded, you can trim the song. Drag the handles on the waveform,"
+    },
+    {
+      "id": "trim-end",
+      "shot": "trimmed",
+      "target": "end",
+      "zoom": 1.5,
+      "say": "or type an exact start and end time. Here, we keep the first sixty seconds."
+    },
+    {
+      "id": "generate",
+      "shot": "generate",
+      "target": "generate",
+      "zoom": 1.4,
+      "chapter": "Generate the preview",
+      "say": "Then click Generate Preview. It costs twenty credits."
+    },
+    {
+      "id": "preparing",
+      "shot": "preparing",
+      "target": "steps",
+      "zoom": 1.15,
+      "click": false,
+      "say": "LyricVideoMaker now transcribes your lyrics and times every word to the music. You can even close the page. It keeps working in the background."
+    },
+    {
+      "id": "editor",
+      "shot": "editor",
+      "target": null,
+      "chapter": "Edit lyrics and style",
+      "say": "About a minute later, your editor opens. The preview is on the left, and the timeline is at the bottom."
+    },
+    {
+      "id": "lyrics",
+      "shot": "lyrics",
+      "target": "scene",
+      "zoom": 1.3,
+      "say": "Every lyric line is on the right. Click a line to fix a word, or nudge its timing."
+    },
+    {
+      "id": "font",
+      "shot": "font",
+      "target": "styles",
+      "zoom": 1.25,
+      "fallbackShot": "font",
+      "say": "In the Font tab, pick a lyric style, like Karaoke highlight, and set the typeface, color, and size."
+    },
+    {
+      "id": "font-result",
+      "shot": "font-karaoke",
+      "target": null,
+      "hold": 2.5
+    },
+    {
+      "id": "picture",
+      "shot": "picture-pick",
+      "fallbackShot": "picture",
+      "target": "pick",
+      "zoom": 1.25,
+      "say": "In the Picture tab, choose a background from the library, or upload your own."
+    },
+    {
+      "id": "picture-result",
+      "shot": "picture-done",
+      "fallbackShot": "picture",
+      "target": null,
+      "hold": 2.5
+    },
+    {
+      "id": "vertical",
+      "shot": "vertical",
+      "target": "ratio",
+      "zoom": 1.3,
+      "say": "Need a version for TikTok, Reels, or Shorts? Switch to nine by sixteen."
+    },
+    {
+      "id": "export",
+      "shot": "export",
+      "target": "export",
+      "zoom": 1.45,
+      "chapter": "Export and download",
+      "say": "When you're happy with it, click Export video."
+    },
+    {
+      "id": "download",
+      "shot": "exported",
+      "target": "download",
+      "zoom": 1.35,
+      "say": "A minute or two later, your MP4 is ready. Download it from the Exports tab."
+    },
+    {
+      "id": "result",
+      "kind": "clip",
+      "clip": {
+        "src": "result.mp4",
+        "startSec": 12.5,
+        "seconds": 10,
+        "volume": 0.9
+      },
+      "chapter": "The result",
+      "say": "And here's the result."
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "title": "Make your lyric video free",
+      "subtitle": "lyricvideomaker.app",
+      "say": "Try it free at lyricvideomaker dot app. The link is in the description."
+    }
+  ],
+  "thumbnail": {
+    "lines": [
+      "HOW TO MAKE A",
+      "LYRIC VIDEO",
+      "in 3 minutes"
+    ],
+    "shot": "picture-done",
+    "fallbackShot": "font-karaoke"
+  }
 }
