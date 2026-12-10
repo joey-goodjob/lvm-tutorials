@@ -24,6 +24,7 @@ jobs:
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: in
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: |
           mkdir -p frames
           ffmpeg -loglevel error -y -i "in/${{ inputs.video }}.mp4" -vf "fps=1/${{ inputs.every }},scale=960:-1" -q:v 5 frames/f-%03d.jpg
