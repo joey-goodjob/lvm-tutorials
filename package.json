@@ -1,0 +1,13 @@
+{
+  "name": "lvm-tutorials",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LyricVideoMaker YouTube 教学视频和歌词视频：云端真实录屏 + 配音 + 合成，成片发 Releases",
+  "type": "module",
+  "scripts": {
+    "explore": "node scripts/explore.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -1,0 +1,32 @@
+name: Explore site UI
+
+# 手动触发：登录测试账号，截图页面、导出可操作元素，给写录屏脚本用
+on:
+  workflow_dispatch:
+
+jobs:
+  explore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Download song
+        run: mkdir -p out && curl -sfL "$SONG_URL" -o out/song.mp3 && ls -l out/song.mp3
+        env:
+          SONG_URL: ${{ vars.SONG_URL }}
+      - run: npm run explore
+        env:
+          LVM_TEST_EMAIL: ${{ secrets.LVM_TEST_EMAIL }}
+          LVM_TEST_PASSWORD: ${{ secrets.LVM_TEST_PASSWORD }}
+          SONG_FILE: out/song.mp3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: explore
+          path: out/explore/
+          retention-days: 7
