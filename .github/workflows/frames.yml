@@ -28,6 +28,9 @@ jobs:
       - run: |
           mkdir -p frames
           ffmpeg -loglevel error -y -i "$(find in -name "${{ inputs.video }}.mp4" | head -1)" -vf "fps=1/${{ inputs.every }},scale=960:-1" -q:v 5 frames/f-%03d.jpg
+          # 总览图：每张 3×3 宫格，带时间戳
+          ffmpeg -loglevel error -y -i "$(find in -name "${{ inputs.video }}.mp4" | head -1)" -vf "fps=1/${{ inputs.every }},scale=640:-1,drawtext=text='%{pts\\:hms}':x=10:y=10:fontsize=28:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=3x3:padding=6" -q:v 4 frames/sheet-%02d.jpg || \
+          ffmpeg -loglevel error -y -i "$(find in -name "${{ inputs.video }}.mp4" | head -1)" -vf "fps=1/${{ inputs.every }},scale=640:-1,tile=3x3:padding=6" -q:v 4 frames/sheet-%02d.jpg
           ls frames | wc -l
       - uses: actions/upload-artifact@v4
         with:
