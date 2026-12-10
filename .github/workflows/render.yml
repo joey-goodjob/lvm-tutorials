@@ -61,15 +61,26 @@ jobs:
       - name: Preview frames (one every 4s)
         run: |
           mkdir -p "out/$V/frames"
-          npx remotion ffmpeg -y -i "out/$V/$V.mp4" -vf fps=0.25,scale=960:-1 -q:v 4 "out/$V/frames/f-%02d.jpg"
+          npx remotion ffmpeg -y -i "out/$V/$V.mp4" -r 0.25 -q:v 5 "out/$V/frames/f-%02d.jpg"
 
+      # 成片（大）和审片用的小图分开传，审片只下小的
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ${{ inputs.video }}
           path: |
             out/${{ inputs.video }}/
-            public/${{ inputs.video }}/shots/
+            !out/${{ inputs.video }}/frames/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.video }}-review
+          path: |
+            out/${{ inputs.video }}/frames/
+            out/${{ inputs.video }}/thumbnail.png
+            out/${{ inputs.video }}/youtube.json
+            out/${{ inputs.video }}/captions.srt
             public/${{ inputs.video }}/steps.json
           retention-days: 14
 

@@ -1,0 +1,35 @@
+name: Review frames
+
+# 手动触发：从某次渲染的成片里抽小图，方便在低配机器上审片（不重新录屏、不花积分）
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'render.yml 那次运行的 id'
+        required: true
+      video:
+        default: '01-how-to-make'
+      every:
+        description: '每隔几秒抽一张'
+        default: '3'
+
+jobs:
+  frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.video }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: in
+      - run: |
+          mkdir -p frames
+          ffmpeg -loglevel error -y -i "in/${{ inputs.video }}.mp4" -vf "fps=1/${{ inputs.every }},scale=960:-1" -q:v 5 frames/f-%03d.jpg
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames
+          path: frames/
+          retention-days: 7
