@@ -7,6 +7,9 @@ on:
       script:
         description: 'explore = 只截图不扣积分；explore2 = 点生成看后续页面（约 20 积分）'
         default: explore
+      project_id:
+        description: 'explore3 用：已有项目 id'
+        default: ''
 
 jobs:
   explore:
@@ -28,6 +31,7 @@ jobs:
           LVM_TEST_EMAIL: ${{ secrets.LVM_TEST_EMAIL }}
           LVM_TEST_PASSWORD: ${{ secrets.LVM_TEST_PASSWORD }}
           SONG_FILE: out/song.mp3
+          PROJECT_ID: ${{ inputs.project_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
