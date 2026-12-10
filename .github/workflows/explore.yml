@@ -3,11 +3,15 @@ name: Explore site UI
 # 手动触发：登录测试账号，截图页面、导出可操作元素，给写录屏脚本用
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: 'explore = 只截图不扣积分；explore2 = 点生成看后续页面（约 20 积分）'
+        default: explore
 
 jobs:
   explore:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +23,7 @@ jobs:
         run: mkdir -p out && curl -sfL "$SONG_URL" -o out/song.mp3 && ls -l out/song.mp3
         env:
           SONG_URL: ${{ vars.SONG_URL }}
-      - run: npm run explore
+      - run: node scripts/${{ inputs.script || 'explore' }}.mjs
         env:
           LVM_TEST_EMAIL: ${{ secrets.LVM_TEST_EMAIL }}
           LVM_TEST_PASSWORD: ${{ secrets.LVM_TEST_PASSWORD }}
@@ -28,5 +32,5 @@ jobs:
         if: always()
         with:
           name: explore
-          path: out/explore/
+          path: out/explore*/
           retention-days: 7
