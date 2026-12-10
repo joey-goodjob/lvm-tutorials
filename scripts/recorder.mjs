@@ -1,0 +1,63 @@
+// 录制工具：登录 claude02，每一步截一张 1920×1080 的图，并记下要点的元素在图上的位置。
+// 产物：public/<视频>/shots/*.png + public/<视频>/steps.json
+import {mkdir, writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright'
+import {BASE, signIn} from './lib.mjs'
+
+// 录屏时藏掉和教学无关的浮层：反馈入口、评分条、示例视频（别人的歌，不出现在我们的视频里）
+const HIDE_CSS = `
+  [aria-label^="Feedback"], [aria-label="Dismiss feedback bar"], figure[aria-label="Lyric video style reference"],
+  [aria-label="New product update available"] { visibility: hidden !important; }
+  * { caret-color: transparent !important; }
+`
+
+export async function recorder(video) {
+  const dir = `public/${video}`
+  await mkdir(`${dir}/shots`, {recursive: true})
+  const browser = await chromium.launch()
+  const ctx = await browser.newContext({viewport: {width: 1920, height: 1080}, locale: 'en-US', deviceScaleFactor: 1})
+  await ctx.addInitScript((css) => {
+    const add = () => {
+      const s = document.createElement('style')
+      s.textContent = css
+      document.documentElement.appendChild(s)
+    }
+    if (document.documentElement) add()
+    else document.addEventListener('DOMContentLoaded', add)
+  }, HIDE_CSS)
+  const page = await ctx.newPage()
+  await signIn(page)
+  const steps = {}
+  const t0 = Date.now()
+  const log = (...a) => console.log(`[${Math.round((Date.now() - t0) / 1000)}s]`, ...a)
+
+  async function box(locator) {
+    const b = await locator.boundingBox().catch(() => null)
+    return b ? [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)] : null
+  }
+
+  return {
+    page,
+    log,
+    async goto(path) {
+      await page.goto(`${BASE}${path}`, {waitUntil: 'networkidle'})
+    },
+    // targets: {名字: locator}；名字在 script.json 里用来指定光标去哪
+    async shot(name, targets = {}, {settle = 900} = {}) {
+      await page.waitForTimeout(settle)
+      const file = `shots/${name}.png`
+      const boxes = {}
+      for (const [k, loc] of Object.entries(targets)) {
+        boxes[k] = await box(loc)
+        if (!boxes[k]) log(`  ! target ${name}.${k} not found`)
+      }
+      await page.screenshot({path: `${dir}/${file}`})
+      steps[name] = {file: `${video}/${file}`, targets: boxes}
+      log('shot', name, JSON.stringify(boxes))
+    },
+    async done(extra = {}) {
+      await writeFile(`${dir}/steps.json`, JSON.stringify({...extra, steps}, null, 2))
+      await browser.close()
+    },
+  }
+}

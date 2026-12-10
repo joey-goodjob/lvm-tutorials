@@ -1,0 +1,95 @@
+name: Render video
+
+# 手动触发：录屏 → 配音 → 合成 → 发 Release
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: '视频目录名（videos/ 下面）'
+        default: '01-how-to-make'
+      release:
+        description: '渲染完发 Release（给 Mac mini 上传用）'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ inputs.video }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V: ${{ inputs.video }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npx playwright install --with-deps chromium
+      - run: pip install --break-system-packages 'edge-tts>=7,<8'
+
+      - name: Download song
+        run: mkdir -p out && curl -sfL "$SONG_URL" -o out/song.mp3
+        env:
+          SONG_URL: ${{ vars.SONG_URL }}
+
+      - name: Record (real site, test account claude02)
+        run: node "videos/$V/record.mjs"
+        env:
+          LVM_TEST_EMAIL: ${{ secrets.LVM_TEST_EMAIL }}
+          LVM_TEST_PASSWORD: ${{ secrets.LVM_TEST_PASSWORD }}
+          SONG_FILE: out/song.mp3
+
+      - name: Voiceover
+        run: python3 scripts/voice.py "$V"
+
+      - name: Build timeline
+        run: node scripts/build.mjs "$V"
+
+      - name: Render
+        run: |
+          npx remotion render src/index.ts Tutorial "out/$V/$V.mp4" --props="out/$V/props.json" --codec=h264 --crf=18
+          npx remotion still src/index.ts Tutorial "out/$V/thumbnail.png" --props="out/$V/props.json" --frame=45
+
+      - name: Preview frames (one every 4s)
+        run: |
+          mkdir -p "out/$V/frames"
+          npx remotion ffmpeg -y -i "out/$V/$V.mp4" -vf fps=0.25,scale=960:-1 -q:v 4 "out/$V/frames/f-%02d.jpg"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.video }}
+          path: |
+            out/${{ inputs.video }}/
+            public/${{ inputs.video }}/shots/
+            public/${{ inputs.video }}/steps.json
+          retention-days: 14
+
+      - name: Publish release
+        if: inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE=$(node -e "console.log(require('./out/$V/youtube.json').title)")
+          {
+            echo "**YouTube 标题**：$TITLE"
+            echo
+            echo "上传用的文件：\`$V.mp4\`、\`thumbnail.png\`、\`captions.srt\`、\`youtube.json\`（标题 / 描述 / 标签 / 章节）。"
+            echo
+            echo "渲染：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > out/notes.md
+          FILES="out/$V/$V.mp4 out/$V/thumbnail.png out/$V/captions.srt out/$V/youtube.json"
+          if gh release view "$V" >/dev/null 2>&1; then
+            gh release upload "$V" $FILES --clobber
+            gh release edit "$V" --notes-file out/notes.md
+          else
+            gh release create "$V" $FILES --title "$V · $TITLE" --notes-file out/notes.md
+          fi

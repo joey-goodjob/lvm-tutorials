@@ -11,7 +11,17 @@ lyricvideomaker.app 的 YouTube 视频：5 条教学视频 + 5 条歌词视频�
 
 | workflow | 作用 |
 |---|---|
-| `explore.yml` | 摸底：截图页面、导出按钮和输入框，不扣积分 |
+| `explore.yml` | 摸底：截图页面、导出按钮和输入框（explore 不扣积分；explore2 会生成一次） |
+| `render.yml` | 出片：录屏 → 配音 → 合成 → 发 Release（每次录屏会生成一个新项目，约 20–40 积分） |
+
+## 一条视频的文件
+
+```
+videos/<视频>/script.json   文案：每个场景用哪张截图、光标点哪、配音说什么、YouTube 标题描述标签
+videos/<视频>/record.mjs    录屏：在真网站上走一遍流程，每步截图并记下按钮位置
+```
+
+Release 里给 Mac mini 的文件：`<视频>.mp4`、`thumbnail.png`、`captions.srt`、`youtube.json`。
 
 ## 配置
 
