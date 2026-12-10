@@ -22,6 +22,10 @@ let lastPoint = [960, 600]
 
 for (const s of script.scenes) {
   const kind = s.kind || 'shot'
+  if (kind === 'shot' && s.optional && !steps[s.shot] && !(s.fallbackShot && steps[s.fallbackShot])) {
+    console.warn(`! 缺截图 ${s.shot}，跳过场景 ${s.id}`)
+    continue
+  }
   const v = voice[s.id]
   let seconds = v ? v.duration + TAIL + VOICE_DELAY / FPS : s.hold || 2
   if (kind === 'clip') seconds = Math.max(seconds, s.clip.seconds)

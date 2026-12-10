@@ -46,8 +46,13 @@ await gen.click()
 await page.waitForURL(/\/creations\/[^/]+\/preview/, {timeout: 120000})
 const projectId = page.url().match(/creations\/([^/]+)\/preview/)[1]
 log('project', projectId)
-await page.getByText('Lyrics timed').waitFor({timeout: 60000}).catch(() => {})
-await r.shot('preparing', {steps: page.getByText('Lyrics timed')}, {settle: 3000})
+// 生成有时很快，准备页一闪而过：一进来就截，截不到也不影响后面（这一段会被跳过）
+try {
+  await page.getByText('Lyrics timed').waitFor({timeout: 15000})
+  await r.shot('preparing', {steps: page.getByText('Lyrics timed')}, {settle: 600})
+} catch (e) {
+  log('preparing 没截到:', e.message.split('\n')[0])
+}
 
 // 6. 等编辑器出来（Lyrics 标签页出现）
 const lyricsTab = page.getByRole('button', {name: 'Lyrics', exact: true}).first()

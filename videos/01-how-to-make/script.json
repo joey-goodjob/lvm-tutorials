@@ -72,7 +72,8 @@
       "target": "steps",
       "zoom": 1.15,
       "click": false,
-      "say": "LyricVideoMaker now transcribes your lyrics and times every word to the music. You can even close the page. It keeps working in the background."
+      "say": "LyricVideoMaker now transcribes your lyrics and times every word to the music. You can even close the page. It keeps working in the background.",
+      "optional": true
     },
     {
       "id": "editor",
