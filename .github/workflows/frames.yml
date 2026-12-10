@@ -27,7 +27,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: |
           mkdir -p frames
-          ffmpeg -loglevel error -y -i "in/${{ inputs.video }}.mp4" -vf "fps=1/${{ inputs.every }},scale=960:-1" -q:v 5 frames/f-%03d.jpg
+          ffmpeg -loglevel error -y -i "$(find in -name "${{ inputs.video }}.mp4" | head -1)" -vf "fps=1/${{ inputs.every }},scale=960:-1" -q:v 5 frames/f-%03d.jpg
           ls frames | wc -l
       - uses: actions/upload-artifact@v4
         with:
