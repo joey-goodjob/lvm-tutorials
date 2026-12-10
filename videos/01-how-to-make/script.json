@@ -92,15 +92,9 @@
       "id": "font",
       "shot": "font",
       "target": "styles",
-      "zoom": 1.25,
-      "fallbackShot": "font",
-      "say": "In the Font tab, pick a lyric style, like Karaoke highlight, and set the typeface, color, and size."
-    },
-    {
-      "id": "font-result",
-      "shot": "font-karaoke",
-      "target": null,
-      "hold": 2.5
+      "zoom": 1.2,
+      "say": "In the Font tab, pick a lyric style, then set the typeface, color, and size.",
+      "click": false
     },
     {
       "id": "picture",
@@ -166,6 +160,6 @@
       "in 3 minutes"
     ],
     "shot": "picture-done",
-    "fallbackShot": "font-karaoke"
+    "fallbackShot": "font"
   }
 }

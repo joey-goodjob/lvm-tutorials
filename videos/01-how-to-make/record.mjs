@@ -69,13 +69,9 @@ await r.shot('lyrics', {
 // 8. 字体
 await page.getByRole('button', {name: 'Font', exact: true}).first().click()
 await r.shot('font', {
-  styles: page.getByText('Karaoke highlight').first(),
+  styles: page.getByText('Lyric style', {exact: true}).first(),
   typeface: page.getByText('Typeface', {exact: true}).first(),
 })
-// 换成 Karaoke highlight 看效果
-await page.getByText('Karaoke highlight').first().click().catch((e) => log('karaoke', e.message))
-await r.shot('font-karaoke', {styles: page.getByText('Karaoke highlight').first()}, {settle: 2500})
-
 // 9. 背景图
 await page.getByRole('button', {name: 'Picture', exact: true}).first().click()
 await r.shot('picture', {library: page.getByRole('button', {name: /Library/}).first()})

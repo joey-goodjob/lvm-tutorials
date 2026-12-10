@@ -37,6 +37,15 @@ export async function recorder(video) {
       const hide = (el) => el && (el.style.display = 'none')
       for (const f of document.querySelectorAll('figure')) if (/style reference/i.test(f.textContent || '')) hide(f)
       for (const p of document.querySelectorAll('p')) if (/^Example video only/.test((p.textContent || '').trim())) hide(p)
+      // 创作页的打字机标题会轮播多种语言，截图时换成静态英文全句
+      const h1 = document.querySelector('h1')
+      if (h1 && /create your music/i.test(document.body.innerText) && !document.querySelector('[data-static-title]')) {
+        const fixed = h1.cloneNode(false)
+        fixed.setAttribute('data-static-title', '1')
+        fixed.textContent = 'Ready to create your music video?'
+        h1.style.display = 'none'
+        h1.after(fixed)
+      }
       for (const el of document.querySelectorAll('div, section, aside')) {
         const t = el.textContent || ''
         if (t.includes('How was your experience') && t.length < 220) hide(el)
