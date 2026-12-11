@@ -27,3 +27,21 @@ Release 里给 Mac mini 的文件：`<视频>.mp4`、`thumbnail.png`、`captions
 
 - Secrets：`LVM_TEST_EMAIL`、`LVM_TEST_PASSWORD`
 - Variables：`SONG_URL`（教学用的歌：Blue Ticket Stub，Suno 生成）
+
+## 每日上传
+
+Mac mini 每天上传 1 条，提示词见 [UPLOAD_PROMPT.md](UPLOAD_PROMPT.md)。进度记在 Notion「网站运营 → 视频发布 → LVM 视频清单」。
+
+## 现在有的视频（Releases）
+
+| 目录 | 内容 |
+|---|---|
+| 01-how-to-make | 教学：3 分钟做歌词视频（总流程） |
+| 02-suno-to-lyric-video | 教学：Suno 歌转歌词视频 |
+| 03-your-own-lyrics-fix-timing | 教学：修歌词和时间轴、下载 LRC/SRT |
+| 04-customize-style | 教学：样式、字体、颜色、背景 |
+| 05-export-youtube-tiktok | 教学：16:9 / 9:16 / 1:1 导出 |
+| 06-run-it-back-tonight-lyrics | 歌词视频：Run It Back Tonight（原创歌） |
+
+歌词视频的配置写法见 `videos/06-run-it-back-tonight-lyrics/script.json`（`type: "lyric"`，`song.url` 指向音频，`look` 定样式背景，`fixes` 修识别错的词）。
+**有版权的热门歌不要放进这个公开仓库或它的 Releases。**
