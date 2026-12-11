@@ -151,8 +151,8 @@ export async function waitDownload(page, file, {log = console.log} = {}) {
 export async function fixWords(page, fixes, {log = console.log} = {}) {
   if (!fixes || !Object.keys(fixes).length) return
   await tab(page, 'Lyrics').click()
-  const prev = page.getByRole('button', {name: 'Previous scene'})
-  const next = page.getByRole('button', {name: 'Next scene'})
+  const prev = page.getByRole('button', {name: 'Previous scene'}).first()
+  const next = page.getByRole('button', {name: 'Next scene'}).first()
   const toFirst = async () => {
     for (let i = 0; i < 80 && (await prev.isEnabled().catch(() => false)); i++) {
       await prev.click()

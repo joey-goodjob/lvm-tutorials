@@ -12,7 +12,7 @@ const {page, log} = r
 const projectId = await quickProject(page, {song: SONG, endSec: 60})
 const firstLyricSec = await seekToFirstLyric(page)
 await r.shot('editor', {scene: page.getByText(/^Scene 1/).first()}, {settle: 2000})
-const next = page.getByRole('button', {name: 'Next scene'})
+const next = page.getByRole('button', {name: 'Next scene'}).first()
 await r.shot('next', {next})
 await next.click()
 await page.waitForTimeout(1500)
