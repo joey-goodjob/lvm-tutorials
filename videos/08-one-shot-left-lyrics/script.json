@@ -1,0 +1,42 @@
+{
+  "id": "08-one-shot-left-lyrics",
+  "type": "lyric",
+  "song": {
+    "url": "https://github.com/joey-goodjob/lvm-tutorials/releases/download/songs/one-shot-left.mp3",
+    "file": "One Shot Left.mp3"
+  },
+  "look": {
+    "style": "Film title",
+    "size": 84,
+    "picture": {
+      "category": "Lonely",
+      "index": 1
+    }
+  },
+  "youtube": {
+    "title": "One Shot Left (Lyrics) | Underdog Motivation Rap",
+    "description": "\"One Shot Left\" — an original cinematic underdog rap anthem, with lyrics.\n\nLyric video made with LyricVideoMaker: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=lyric-08\nMake your own lyric video from any song in minutes.\n\nLyrics:\n[Verse 1]\nSmall town, big dreams, nothing in my pocket\nNotebook full of plans and a heart like a rocket\nMama working double so the lights stay on\nI was writing every night till the night was gone\nThey said kid, be real, get a normal job\nBut I hear a little drum where my doubts would throb\nGot a mic and a reason and a single chance\nIf I miss this time, there's no second dance\n\n[Pre-Chorus]\nHands are shaking but my feet stay planted\nEvery step I take is a dream I wanted\n\n[Chorus]\nI got one shot left and I'm taking it\nEvery door they closed, I'm breaking it\nNo looking back, no holding breath\nI'm going all in with one shot left\n\n[Verse 2]\nStage lights burning and the crowd is loud\nI can see my past standing in the crowd\nEvery no I heard is a step I climbed\nEvery time I fell, I just rose in time\nHeartbeat racing like a midnight train\nI can taste the win through the taste of pain\nThis is everything that I worked to be\nOne shot left and it's all on me\n\n[Pre-Chorus]\nHands are shaking but my feet stay planted\nEvery step I take is a dream I wanted\n\n[Chorus]\nI got one shot left and I'm taking it\nEvery door they closed, I'm breaking it\nNo looking back, no holding breath\nI'm going all in with one shot left\n\n#lyrics #lyricvideo #motivation #hiphop",
+    "tags": [
+      "one shot left",
+      "motivational rap",
+      "underdog song",
+      "never give up song",
+      "inspirational hip hop",
+      "hype song",
+      "lyric video",
+      "lyrics",
+      "anthem",
+      "lyricvideomaker"
+    ],
+    "category": "Music",
+    "language": "en"
+  },
+  "thumbnail": {
+    "lines": [
+      "ONE SHOT",
+      "LEFT",
+      "(lyrics)"
+    ],
+    "shot": "look"
+  }
+}

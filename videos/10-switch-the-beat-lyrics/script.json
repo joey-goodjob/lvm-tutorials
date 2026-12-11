@@ -1,0 +1,43 @@
+{
+  "id": "10-switch-the-beat-lyrics",
+  "type": "lyric",
+  "song": {
+    "url": "https://github.com/joey-goodjob/lvm-tutorials/releases/download/songs/switch-the-beat.mp3",
+    "file": "Switch the Beat.mp3"
+  },
+  "look": {
+    "style": "Street poster",
+    "size": 90,
+    "picture": {
+      "motion": true,
+      "category": "Neon",
+      "index": 1
+    }
+  },
+  "youtube": {
+    "title": "Switch the Beat (Lyrics) | Hard Trap Banger",
+    "description": "\"Switch the Beat\" — an original hard trap banger with a beat switch, with lyrics.\n\nLyric video made with LyricVideoMaker: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=lyric-10\nMake your own lyric video from any song in minutes.\n\nLyrics:\n[Intro]\nSwitch it up, switch it up\n\n[Verse 1]\nPull up to the spot with the bass turned high\nCity lights flashing like a firefly\nEverybody moving when the drop comes in\nHands in the air, let the night begin\nGold on the chain and the speakers loud\nI'm the one they talking about in the crowd\nTwo steps, slide, then I hit the brakes\nEvery move I make is the noise it makes\n\n[Chorus]\nSwitch the beat, switch the beat\nFeel it running through your feet\nSwitch the beat, switch the beat\nTurn it up, we never sleep\n\n[Beat Switch]\n\n[Verse 2]\nNow the tempo slow and the bass go deep\nEvery single word got the crowd on repeat\nLights go red and the smoke roll in\nDrop it one more time, let it spin again\nNo plan, no map, just the vibe tonight\nRunning through the city like a neon light\nCount it in, one, two, then we go\nEverybody jumping when the bass hit low\n\n[Chorus]\nSwitch the beat, switch the beat\nFeel it running through your feet\nSwitch the beat, switch the beat\nTurn it up, we never sleep\n\n[Outro]\nSwitch it up, switch it up\n\n#lyrics #lyricvideo #trap #hypemusic",
+    "tags": [
+      "switch the beat",
+      "trap song",
+      "trap music",
+      "beat switch",
+      "hype song",
+      "party song",
+      "bass boosted",
+      "lyric video",
+      "lyrics",
+      "lyricvideomaker"
+    ],
+    "category": "Music",
+    "language": "en"
+  },
+  "thumbnail": {
+    "lines": [
+      "SWITCH",
+      "THE BEAT",
+      "(lyrics)"
+    ],
+    "shot": "look"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "07-last-rep-standing-lyrics",
+  "type": "lyric",
+  "song": {
+    "url": "https://github.com/joey-goodjob/lvm-tutorials/releases/download/songs/last-rep-standing.mp3",
+    "file": "Last Rep Standing.mp3"
+  },
+  "look": {
+    "style": "Brush impact",
+    "size": 88,
+    "picture": {
+      "motion": true,
+      "category": "Smoke",
+      "index": 0
+    }
+  },
+  "youtube": {
+    "title": "Last Rep Standing (Lyrics) | Gym Motivation Rap",
+    "description": "\"Last Rep Standing\" — an original hard-hitting gym motivation rap, with lyrics.\n\nLyric video made with LyricVideoMaker: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=lyric-07\nMake your own lyric video from any song in minutes.\n\nLyrics:\n[Intro]\nOne more, one more\n\n[Verse 1]\nFive a.m., cold steel, nobody watching\nChalk on my hands and the doubt keeps knocking\nEvery voice said quit, but I'm built different\nPain is a teacher and I'm still listening\nPlates on the bar, I can feel my heart racing\nSweat on the floor, this is all I'm chasing\nTen more seconds, I can hold it longer\nEvery rep I take makes the old me stronger\n\n[Chorus]\nI'm the last rep standing, I'm the last one here\nHeart like a hammer, I don't know fear\nWhen my body says stop, I go one more time\nI'm the last rep standing, and the top is mine\n\n[Verse 2]\nThey don't see the nights when the lights go dim\nThey just see the work when I walk back in\nBruised up, worn out, never backing down\nEvery scar I got is a heavy crown\nCount it down, three, two, lift it high\nLungs on fire but I won't say die\nNo shortcut, no easy way\nI earn it all over every single day\n\n[Chorus]\nI'm the last rep standing, I'm the last one here\nHeart like a hammer, I don't know fear\nWhen my body says stop, I go one more time\nI'm the last rep standing, and the top is mine\n\n[Outro]\nOne more, one more\nLast rep standing\n\n#lyrics #lyricvideo #gymmotivation #workoutmusic",
+    "tags": [
+      "last rep standing",
+      "gym motivation song",
+      "workout rap",
+      "gym music",
+      "pump up song",
+      "motivational rap",
+      "hype song",
+      "lyric video",
+      "lyrics",
+      "lyricvideomaker"
+    ],
+    "category": "Music",
+    "language": "en"
+  },
+  "thumbnail": {
+    "lines": [
+      "LAST REP",
+      "STANDING",
+      "(lyrics)"
+    ],
+    "shot": "look"
+  }
+}

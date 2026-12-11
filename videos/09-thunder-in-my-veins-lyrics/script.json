@@ -1,0 +1,45 @@
+{
+  "id": "09-thunder-in-my-veins-lyrics",
+  "type": "lyric",
+  "song": {
+    "url": "https://github.com/joey-goodjob/lvm-tutorials/releases/download/songs/thunder-in-my-veins.mp3",
+    "file": "Thunder in My Veins.mp3"
+  },
+  "look": {
+    "style": "Neon pulse",
+    "typeface": "Anton",
+    "size": 90,
+    "glow": true,
+    "picture": {
+      "motion": true,
+      "category": "Stage",
+      "index": 0
+    }
+  },
+  "youtube": {
+    "title": "Thunder in My Veins (Lyrics) | Stadium Rock Anthem",
+    "description": "\"Thunder in My Veins\" — an original stadium rock anthem, with lyrics.\n\nLyric video made with LyricVideoMaker: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=lyric-09\nMake your own lyric video from any song in minutes.\n\nLyrics:\n[Verse 1]\nI was broken, I was quiet, I was waiting for the rain\nEvery lesson that I learned came in the shape of pain\nNow I'm standing on the edge with the wind against my face\nAnd I feel it coming up like a fire I can't erase\n\n[Pre-Chorus]\nHey, hey, can you hear it now\nHey, hey, it's getting loud\n\n[Chorus]\nThere's thunder in my veins\nLightning in my name\nEvery fall I take just feeds the flame\nThere's thunder in my veins\nI will never be the same\nLet the whole world hear me call your name\n\n[Verse 2]\nThey tried to put me down, they tried to keep me small\nBut every wall they built, I learned to climb it all\nNow my heart is like a drum and it's pounding in my chest\nI was made for the storm, I was made for the test\n\n[Pre-Chorus]\nHey, hey, can you hear it now\nHey, hey, it's getting loud\n\n[Chorus]\nThere's thunder in my veins\nLightning in my name\nEvery fall I take just feeds the flame\nThere's thunder in my veins\nI will never be the same\nLet the whole world hear me call your name\n\n[Outro]\nThunder in my veins\n\n#lyrics #lyricvideo #rockanthem #hypemusic",
+    "tags": [
+      "thunder in my veins",
+      "stadium anthem",
+      "rock anthem",
+      "pump up song",
+      "epic motivational song",
+      "workout music",
+      "hype song",
+      "lyric video",
+      "lyrics",
+      "lyricvideomaker"
+    ],
+    "category": "Music",
+    "language": "en"
+  },
+  "thumbnail": {
+    "lines": [
+      "THUNDER",
+      "IN MY VEINS",
+      "(lyrics)"
+    ],
+    "shot": "look"
+  }
+}

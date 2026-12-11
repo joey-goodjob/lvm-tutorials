@@ -42,6 +42,10 @@ Mac mini 每天上传 1 条，提示词见 [UPLOAD_PROMPT.md](UPLOAD_PROMPT.md)�
 | 04-customize-style | 教学：样式、字体、颜色、背景 |
 | 05-export-youtube-tiktok | 教学：16:9 / 9:16 / 1:1 导出 |
 | 06-run-it-back-tonight-lyrics | 歌词视频：Run It Back Tonight（原创歌） |
+| 07-last-rep-standing-lyrics | 歌词视频：Last Rep Standing（原创健身说唱） |
+| 08-one-shot-left-lyrics | 歌词视频：One Shot Left（原创逆袭说唱） |
+| 09-thunder-in-my-veins-lyrics | 歌词视频：Thunder in My Veins（原创体育场摇滚） |
+| 10-switch-the-beat-lyrics | 歌词视频：Switch the Beat（原创 Trap） |
 
 歌词视频的配置写法见 `videos/06-run-it-back-tonight-lyrics/script.json`（`type: "lyric"`，`song.url` 指向音频，`look` 定样式背景，`fixes` 修识别错的词）。
 **有版权的热门歌不要放进这个公开仓库或它的 Releases。**
