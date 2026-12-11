@@ -40,9 +40,11 @@ export async function seek(page, sec) {
   await page.waitForTimeout(1200)
 }
 
+// 返回第一句歌词开始的秒数（记进 steps.json，成片片段从这里开始放）
 export async function seekToFirstLyric(page) {
   const [a, b] = await firstLyric(page)
   await seek(page, a + Math.min(1.5, (b - a) / 2))
+  return a
 }
 
 // 创作页：上传 → （可选）截到 endSec 秒 → 生成 → 等编辑器。不截图。
@@ -124,6 +126,11 @@ export async function exportAndDownload(page, file, {log = console.log} = {}) {
   await btn.click()
   await page.waitForTimeout(2500)
   await page.keyboard.press('Escape')
+  return await waitDownload(page, file, {log})
+}
+
+// 已经点过导出：去 Exports 等下载链接出现，然后下载
+export async function waitDownload(page, file, {log = console.log} = {}) {
   await tab(page, 'Exports').click()
   let href = null
   for (let i = 0; i < 120 && !href; i++) {

@@ -139,9 +139,10 @@
       "kind": "clip",
       "clip": {
         "src": "result.mp4",
-        "startSec": 12.5,
+        "startSec": 0,
         "seconds": 10,
-        "volume": 0.9
+        "volume": 0.9,
+        "atFirstLyric": true
       },
       "chapter": "The result",
       "say": "And here's the result."

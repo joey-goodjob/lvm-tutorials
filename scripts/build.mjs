@@ -10,7 +10,8 @@ const VOICE_DELAY = 4 // 配音在场景开头晚 4 帧进来
 const TAIL = 0.45 // 每句话后面留的停顿（秒）
 
 const script = JSON.parse(await readFile(`videos/${video}/script.json`, 'utf8'))
-const steps = JSON.parse(await readFile(`public/${video}/steps.json`, 'utf8')).steps
+const stepsFile = JSON.parse(await readFile(`public/${video}/steps.json`, 'utf8'))
+const steps = stepsFile.steps
 const voice = JSON.parse(await readFile(`public/${video}/voice/manifest.json`, 'utf8'))
 
 const center = (b) => [b[0] + b[2] / 2, b[1] + b[3] / 2]
@@ -60,7 +61,8 @@ for (const s of script.scenes) {
     if (target) lastPoint = center(target)
   } else if (kind === 'clip') {
     if (!existsSync(`public/${video}/${s.clip.src}`)) throw new Error(`缺成片 ${s.clip.src}`)
-    scene.clip = {src: `${video}/${s.clip.src}`, startSec: s.clip.startSec, volume: s.clip.volume ?? 1}
+    const start = s.clip.atFirstLyric && stepsFile.firstLyric != null ? Math.max(0, stepsFile.firstLyric - 0.8) : s.clip.startSec
+    scene.clip = {src: `${video}/${s.clip.src}`, startSec: start, volume: s.clip.volume ?? 1}
   } else {
     Object.assign(scene, {title: s.title, subtitle: s.subtitle, steps: s.steps})
   }

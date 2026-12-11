@@ -1,0 +1,36 @@
+{
+  "id": "05-export-youtube-tiktok",
+  "youtube": {
+    "title": "Export Your Lyric Video for YouTube, TikTok, Reels & Shorts (16:9, 9:16, 1:1)",
+    "description": "One lyric video, every platform. Switch between 16:9 for YouTube, 9:16 for TikTok, Instagram Reels and YouTube Shorts, and 1:1 for the Instagram feed, then export and download your MP4. Also covers export versions, the watermark and the Release Kit.\n\nTry it free: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=tutorial-05\n\nWhat you'll learn:\n- Pick the right aspect ratio for each platform\n- Export in the cloud while you keep editing\n- Find and download every export version\n- Remove the watermark\n- What's in the Release Kit (vertical video, Spotify Canvas, YouTube thumbnail)\n\nSong in this video: \"Run It Back Tonight\", an original song made for this channel.",
+    "tags": ["lyric video for tiktok", "vertical lyric video", "youtube shorts lyric video", "instagram reels lyric video", "9:16 lyric video", "export lyric video", "lyric video maker", "lyricvideomaker", "music video aspect ratio", "spotify canvas"],
+    "category": "Howto & Style",
+    "language": "en"
+  },
+  "thumbnail": {"lines": ["ONE VIDEO,", "EVERY APP", "YouTube · TikTok · Shorts"], "shot": "ratio-916", "fallbackShot": "ratio-16"},
+  "scenes": [
+    {"id": "intro", "kind": "title", "title": "Export for YouTube, TikTok & Shorts", "subtitle": "16:9 · 9:16 · 1:1", "chapter": "Pick an aspect ratio",
+     "say": "Here's how to export one lyric video for YouTube, TikTok, Reels, and Shorts."},
+    {"id": "r16", "shot": "ratio-16", "target": "r16", "zoom": 1.5,
+     "say": "Your aspect ratio buttons are under the preview. Sixteen by nine is for YouTube."},
+    {"id": "r916", "shot": "ratio-916", "target": "r916", "zoom": 1.5,
+     "say": "Nine by sixteen is full-screen vertical, for TikTok, Instagram Reels, and YouTube Shorts."},
+    {"id": "r916-view", "shot": "ratio-916", "target": null, "hold": 2},
+    {"id": "r11", "shot": "ratio-11", "target": "r11", "zoom": 1.5,
+     "say": "And one by one is square, for the Instagram feed. The lyrics re-flow to fit every shape."},
+    {"id": "export", "shot": "export", "target": "export", "zoom": 1.45, "chapter": "Export and download",
+     "say": "Pick the shape you need, then click Export video."},
+    {"id": "exporting", "shot": "exporting", "target": "dialog", "zoom": 1.3, "click": false,
+     "say": "The video renders in the cloud, so you can keep editing, or come back later."},
+    {"id": "versions", "shot": "exported", "target": "download", "zoom": 1.35,
+     "say": "Every export is saved as a version in the Exports tab. Click Download to get the MP4."},
+    {"id": "watermark", "shot": "watermark", "target": "dialog", "zoom": 1.15, "click": false, "chapter": "Watermark and Release Kit",
+     "say": "Free exports include a small watermark. To remove it, and export in full ten-eighty p, upgrade to a paid plan."},
+    {"id": "release-kit", "shot": "release-kit", "target": "kit", "zoom": 1.3, "click": false,
+     "say": "Releasing a song? The Release Kit gives you a no-watermark video, a vertical version, a Spotify Canvas, and a YouTube thumbnail in one go."},
+    {"id": "result", "kind": "clip", "clip": {"src": "result.mp4", "startSec": 0, "seconds": 8, "volume": 0.9, "atFirstLyric": true},
+     "say": "Here's the vertical version, ready for TikTok."},
+    {"id": "outro", "kind": "outro", "title": "One video. Every platform.", "subtitle": "lyricvideomaker.app",
+     "say": "Try it free at lyricvideomaker dot app. The link is in the description."}
+  ]
+}

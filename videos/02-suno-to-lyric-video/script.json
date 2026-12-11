@@ -1,0 +1,43 @@
+{
+  "id": "02-suno-to-lyric-video",
+  "youtube": {
+    "title": "How to Turn Your Suno Song into a Lyric Video (Auto-Synced Lyrics)",
+    "description": "Made a song with Suno? Turn it into a lyric video with every word synced to the music. Download the MP3 from Suno (or paste the Suno link), upload it to LyricVideoMaker, trim it, check the lyrics, pick a style and export an MP4 for YouTube, TikTok or Shorts.\n\nTry it free: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=tutorial-02\n\nWhat you'll learn:\n- Download your song from Suno as MP3\n- Import with a Suno link or upload the file\n- Trim long intros and outros\n- Auto-transcribe and fix stylized Suno vocals\n- Pick a lyric style and export\n\nSong in this video: \"Run It Back Tonight\", an original song made with Suno for this channel.",
+    "tags": ["suno lyric video", "suno ai", "suno music video", "turn suno song into video", "suno to youtube", "lyric video maker", "ai lyric video", "suno download mp3", "lyricvideomaker", "suno tutorial"],
+    "category": "Howto & Style",
+    "language": "en"
+  },
+  "thumbnail": {"lines": ["SUNO SONG →", "LYRIC VIDEO", "auto-synced lyrics"], "shot": "editor", "fallbackShot": "font"},
+  "scenes": [
+    {"id": "intro", "kind": "title", "title": "Turn Your Suno Song into a Lyric Video", "subtitle": "Download · Upload · Auto-synced lyrics · Export", "chapter": "Get your song from Suno",
+     "say": "Made a song with Suno? Here's how to turn it into a lyric video, with every word synced to the music."},
+    {"id": "suno-download", "kind": "card", "title": "Step 1: Get your song from Suno", "steps": ["Open your song in Suno", "Click the ⋯ menu", "Download → MP3 Audio"],
+     "say": "First, get the audio. In Suno, open your song, click the three-dot menu, then choose Download, and MP3 Audio."},
+    {"id": "suno-link", "shot": "create", "target": "suno", "zoom": 1.35, "click": false,
+     "say": "Or skip the download. Copy your song's share link from Suno, paste it here, and click Create."},
+    {"id": "upload", "shot": "create", "target": "upload", "zoom": 1.35, "chapter": "Upload and trim",
+     "say": "If you downloaded the MP3, click Upload song instead."},
+    {"id": "trim", "shot": "uploaded", "target": "wave", "zoom": 1.3, "click": false,
+     "say": "Suno songs often have a long intro or outro, so trim to the part you want."},
+    {"id": "trim-end", "shot": "trimmed", "target": "end", "zoom": 1.5,
+     "say": "Type an end time. Here, we keep the first minute."},
+    {"id": "generate", "shot": "generate", "target": "generate", "zoom": 1.4,
+     "say": "Then click Generate Preview."},
+    {"id": "editor", "shot": "editor", "target": null, "chapter": "Check the lyrics",
+     "say": "LyricVideoMaker transcribes the vocals and times every word to the beat."},
+    {"id": "lyrics", "shot": "lyrics", "target": "scene", "zoom": 1.3,
+     "say": "Suno vocals can be stylized, so give the lyrics a quick check. Click any line to fix a word."},
+    {"id": "tip", "kind": "card", "title": "Tip: use the lyrics you wrote", "steps": ["You already have them in Suno", "Paste them in the Lyric video Agent", "Every word stays exactly as written"],
+     "say": "Tip: you already wrote the lyrics in Suno. Paste them into the Lyric video Agent, and every word stays exactly as you wrote it."},
+    {"id": "font", "shot": "font", "target": "styles", "zoom": 1.2, "click": false, "chapter": "Style and export",
+     "say": "In the Font tab, pick a lyric style that fits your track."},
+    {"id": "export", "shot": "export", "target": "export", "zoom": 1.45,
+     "say": "Click Export video."},
+    {"id": "download", "shot": "exported", "target": "download", "zoom": 1.35,
+     "say": "When it's ready, download your MP4 from the Exports tab."},
+    {"id": "result", "kind": "clip", "clip": {"src": "result.mp4", "startSec": 0, "seconds": 9, "volume": 0.9, "atFirstLyric": true},
+     "say": "Here's the result."},
+    {"id": "outro", "kind": "outro", "title": "Turn your Suno songs into videos", "subtitle": "lyricvideomaker.app",
+     "say": "Try it free at lyricvideomaker dot app. The link is in the description."}
+  ]
+}

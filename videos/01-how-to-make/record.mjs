@@ -57,7 +57,7 @@ try {
 
 // 6. 等编辑器出来（Lyrics 标签页出现）
 await waitEditor(page)
-await seekToFirstLyric(page) // 预览里出现第一句歌词
+const firstLyricSec = await seekToFirstLyric(page) // 预览里出现第一句歌词
 await r.shot('editor', {
   preview: page.locator('video, canvas').first(),
   lyrics: page.getByText('Lyric', {exact: true}).first(),
@@ -124,4 +124,4 @@ if (!res.ok()) throw new Error(`下载失败 ${res.status()}`)
 await writeFile(`public/${VIDEO}/result.mp4`, await res.body())
 log('result.mp4 saved')
 
-await r.done({projectId})
+await r.done({projectId, firstLyric: firstLyricSec})

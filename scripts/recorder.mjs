@@ -11,6 +11,8 @@ const HIDE_CSS = `
   * { caret-color: transparent !important; }
 `
 
+export const PREVIEW_BOX = [16, 136, 1131, 636] // 编辑器左边预览区（16:9）
+
 export async function recorder(video) {
   const dir = `public/${video}`
   await mkdir(`${dir}/shots`, {recursive: true})
@@ -72,7 +74,7 @@ export async function recorder(video) {
       const file = `shots/${name}.png`
       const boxes = {}
       for (const [k, loc] of Object.entries(targets)) {
-        boxes[k] = await box(loc)
+        boxes[k] = Array.isArray(loc) ? loc : await box(loc)
         if (!boxes[k]) log(`  ! target ${name}.${k} not found`)
       }
       await page.screenshot({path: `${dir}/${file}`})
