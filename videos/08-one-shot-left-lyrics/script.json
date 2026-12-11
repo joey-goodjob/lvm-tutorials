@@ -7,7 +7,7 @@
   },
   "look": {
     "style": "Film title",
-    "size": 84,
+    "size": 72,
     "picture": {
       "category": "Lonely",
       "index": 1
@@ -38,5 +38,10 @@
       "(lyrics)"
     ],
     "shot": "look"
+  },
+  "fixes": {
+    "will": "would",
+    "thrive": "throb",
+    "close": "closed"
   }
 }

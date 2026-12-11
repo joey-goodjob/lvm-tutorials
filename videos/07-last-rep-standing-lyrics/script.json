@@ -7,7 +7,7 @@
   },
   "look": {
     "style": "Brush impact",
-    "size": 88,
+    "size": 62,
     "picture": {
       "motion": true,
       "category": "Smoke",
@@ -39,5 +39,9 @@
       "(lyrics)"
     ],
     "shot": "look"
+  },
+  "fixes": {
+    "breath": "rep",
+    "am": "5 A.M."
   }
 }

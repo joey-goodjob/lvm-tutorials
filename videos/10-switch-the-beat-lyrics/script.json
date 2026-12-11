@@ -7,7 +7,7 @@
   },
   "look": {
     "style": "Street poster",
-    "size": 90,
+    "size": 60,
     "picture": {
       "motion": true,
       "category": "Neon",
