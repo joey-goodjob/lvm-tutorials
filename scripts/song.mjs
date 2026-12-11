@@ -5,3 +5,6 @@ export async function songFile(name = 'Run It Back Tonight.mp3') {
   await copyFile(process.env.SONG_FILE || 'out/song.mp3', dst)
   return dst
 }
+
+// 教学歌 Run It Back Tonight（A 版）自动识别会听错的词：录屏时先改掉再导出
+export const SONG_FIXES = {tied: 'tight'}

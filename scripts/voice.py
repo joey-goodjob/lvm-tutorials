@@ -53,7 +53,16 @@ async def main(video):
         if not s.get('say'):
             continue
         path = f'{out}/{s["id"]}.mp3'
-        duration, caps = await gen(s['say'], path)
+        for attempt in range(6):  # 免费语音服务偶尔断开或限流：退避重试
+            try:
+                duration, caps = await gen(s['say'], path)
+                break
+            except Exception as e:
+                if attempt == 5:
+                    raise
+                wait = 8 * (attempt + 1)
+                print(f'{s["id"]}: {type(e).__name__}, retry in {wait}s')
+                await asyncio.sleep(wait)
         manifest[s['id']] = {'file': f'{video}/voice/{s["id"]}.mp3', 'duration': duration, 'captions': caps}
         print(f'{s["id"]}: {duration:.2f}s')
     json.dump(manifest, open(f'{out}/manifest.json', 'w'), indent=1)

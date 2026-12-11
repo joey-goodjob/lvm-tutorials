@@ -1,7 +1,7 @@
 // 第 2 条：Turn Your Suno Song into a Lyric Video —— Suno 链接/下载 → 上传 → 裁剪 → 生成 → 检查歌词 → 样式 → 导出
-import {exportAndDownload, seekToFirstLyric, setEnd, tab, waitEditor, waitEnabled, projectIdFromUrl} from '../../scripts/flows.mjs'
+import {exportAndDownload, fixWords, seekToFirstLyric, setEnd, tab, waitEditor, waitEnabled, projectIdFromUrl} from '../../scripts/flows.mjs'
 import {recorder} from '../../scripts/recorder.mjs'
-import {songFile} from '../../scripts/song.mjs'
+import {SONG_FIXES, songFile} from '../../scripts/song.mjs'
 
 const VIDEO = '02-suno-to-lyric-video'
 const SONG = await songFile('Run It Back Tonight (Suno).mp3')
@@ -27,6 +27,7 @@ await gen.click()
 await page.waitForURL(/\/creations\/[^/]+\/preview/, {timeout: 180000})
 const projectId = projectIdFromUrl(page.url())
 await waitEditor(page)
+await fixWords(page, SONG_FIXES, {log})
 const firstLyricSec = await seekToFirstLyric(page)
 await r.shot('editor', {}, {settle: 2000})
 await r.shot('lyrics', {scene: page.getByText(/^Scene 1/).first()})

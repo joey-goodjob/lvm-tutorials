@@ -1,7 +1,7 @@
 // 第 5 条：Export for YouTube, TikTok & Shorts —— 16:9 / 9:16 / 1:1、导出、版本、水印、Release Kit、下载
-import {waitDownload, quickProject, seekToFirstLyric, tab} from '../../scripts/flows.mjs'
+import {waitDownload, fixWords, quickProject, seekToFirstLyric, tab} from '../../scripts/flows.mjs'
 import {recorder} from '../../scripts/recorder.mjs'
-import {songFile} from '../../scripts/song.mjs'
+import {SONG_FIXES, songFile} from '../../scripts/song.mjs'
 
 const VIDEO = '05-export-youtube-tiktok'
 const SONG = await songFile()
@@ -10,6 +10,7 @@ const {page, log} = r
 const ratio = (n) => page.getByRole('button', {name: n}).first()
 
 const projectId = await quickProject(page, {song: SONG, endSec: 60})
+await fixWords(page, SONG_FIXES, {log})
 const firstLyricSec = await seekToFirstLyric(page)
 await r.shot('ratio-16', {r16: ratio('16:9')}, {settle: 2000})
 await ratio('9:16').click()

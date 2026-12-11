@@ -1,7 +1,7 @@
 // 第 4 条：Customize Your Lyric Video Style —— 12 种歌词样式、字体、颜色、大小、发光、背景图、动态背景
-import {exportAndDownload, quickProject, seekToFirstLyric, tab} from '../../scripts/flows.mjs'
+import {exportAndDownload, fixWords, quickProject, seekToFirstLyric, tab} from '../../scripts/flows.mjs'
 import {PREVIEW_BOX, recorder} from '../../scripts/recorder.mjs'
-import {songFile} from '../../scripts/song.mjs'
+import {SONG_FIXES, songFile} from '../../scripts/song.mjs'
 
 const VIDEO = '04-customize-style'
 const SONG = await songFile()
@@ -10,6 +10,7 @@ const {page, log} = r
 const safe = async (label, fn) => { try { await fn() } catch (e) { log('!', label, e.message.split('\n')[0]) } }
 
 const projectId = await quickProject(page, {song: SONG, endSec: 60})
+await fixWords(page, SONG_FIXES, {log})
 const firstLyricSec = await seekToFirstLyric(page)
 await r.shot('editor', {font: tab(page, 'Font')}, {settle: 2000})
 

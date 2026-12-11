@@ -145,3 +145,46 @@ export async function waitDownload(page, file, {log = console.log} = {}) {
   log('downloaded', file)
   return href
 }
+
+// 修正自动识别听错的词：逐个场景找单词输入框，值（去掉标点、小写）等于 wrong 的改成 right，然后 Save。最后回到第一个场景。
+export async function fixWords(page, fixes, {log = console.log} = {}) {
+  if (!fixes || !Object.keys(fixes).length) return
+  await tab(page, 'Lyrics').click()
+  const prev = page.getByRole('button', {name: 'Previous scene'})
+  const next = page.getByRole('button', {name: 'Next scene'})
+  const toFirst = async () => {
+    for (let i = 0; i < 80 && (await prev.isEnabled().catch(() => false)); i++) {
+      await prev.click()
+      await page.waitForTimeout(250)
+    }
+  }
+  await toFirst()
+  for (let s = 0; s < 80; s++) {
+    let changed = false
+    const inputs = page.locator('input[aria-label$=" text"]')
+    const n = await inputs.count()
+    for (let i = 0; i < n; i++) {
+      const el = inputs.nth(i)
+      const v = (await el.inputValue().catch(() => '')) || ''
+      const core = v.replace(/[^\p{L}\p{N}']/gu, '').toLowerCase()
+      const right = fixes[core]
+      if (right) {
+        const tail = v.match(/[^\p{L}\p{N}']+$/u)?.[0] || ''
+        await el.fill(right + tail)
+        changed = true
+        log('fixed', v, '→', right + tail)
+      }
+    }
+    if (changed) {
+      const save = page.getByRole('button', {name: 'Save', exact: true})
+      if (await save.isEnabled().catch(() => false)) {
+        await save.click()
+        await page.waitForTimeout(1500)
+      }
+    }
+    if (!(await next.isEnabled().catch(() => false))) break
+    await next.click()
+    await page.waitForTimeout(400)
+  }
+  await toFirst()
+}

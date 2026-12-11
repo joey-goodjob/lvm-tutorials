@@ -1,9 +1,9 @@
 // 第 1 条：How to Make a Lyric Video in 3 Minutes —— 上传 → 裁剪 → 生成 → 编辑器 → 导出 → 下载
 import {writeFile} from 'node:fs/promises'
-import {seekToFirstLyric, tab, waitEditor} from '../../scripts/flows.mjs'
+import {fixWords, seekToFirstLyric, tab, waitEditor} from '../../scripts/flows.mjs'
 import {BASE} from '../../scripts/lib.mjs'
 import {recorder} from '../../scripts/recorder.mjs'
-import {songFile} from '../../scripts/song.mjs'
+import {SONG_FIXES, songFile} from '../../scripts/song.mjs'
 
 const VIDEO = '01-how-to-make'
 const SONG = await songFile()
@@ -57,6 +57,7 @@ try {
 
 // 6. 等编辑器出来（Lyrics 标签页出现）
 await waitEditor(page)
+await fixWords(page, SONG_FIXES, {log})
 const firstLyricSec = await seekToFirstLyric(page) // 预览里出现第一句歌词
 await r.shot('editor', {
   preview: page.locator('video, canvas').first(),

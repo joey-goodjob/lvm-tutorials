@@ -35,19 +35,24 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: pip install --break-system-packages 'edge-tts>=7,<8'
 
+      - name: Video type
+        run: echo "TYPE=$(node -e "console.log(require('./videos/$V/script.json').type||'tutorial')")" >> "$GITHUB_ENV"
+
       - name: Download song
         run: mkdir -p out && curl -sfL "$SONG_URL" -o out/song.mp3
         env:
           SONG_URL: ${{ vars.SONG_URL }}
 
       - name: Record (real site, test account claude02)
-        run: node "videos/$V/record.mjs"
+        run: |
+          if [ "$TYPE" = lyric ]; then node scripts/lyric-record.mjs "$V"; else node "videos/$V/record.mjs"; fi
         env:
           LVM_TEST_EMAIL: ${{ secrets.LVM_TEST_EMAIL }}
           LVM_TEST_PASSWORD: ${{ secrets.LVM_TEST_PASSWORD }}
           SONG_FILE: out/song.mp3
 
       - name: Voiceover
+        if: env.TYPE != 'lyric'
         run: python3 scripts/voice.py "$V"
 
       - name: Build timeline
@@ -55,7 +60,9 @@ jobs:
 
       - name: Render
         run: |
-          npx remotion render src/index.ts Tutorial "out/$V/$V.mp4" --props="out/$V/props.json" --codec=h264 --crf=18
+          if [ "$TYPE" = lyric ]; then cp "public/$V/result.mp4" "out/$V/$V.mp4"; else
+            npx remotion render src/index.ts Tutorial "out/$V/$V.mp4" --props="out/$V/props.json" --codec=h264 --crf=18
+          fi
           npx remotion still src/index.ts Thumbnail "out/$V/thumbnail.png" --props="out/$V/props.json"
 
       - name: Preview frames (one every 4s)
@@ -80,7 +87,6 @@ jobs:
             out/${{ inputs.video }}/frames/
             out/${{ inputs.video }}/thumbnail.png
             out/${{ inputs.video }}/youtube.json
-            out/${{ inputs.video }}/captions.srt
             public/${{ inputs.video }}/steps.json
           retention-days: 14
 
@@ -97,7 +103,8 @@ jobs:
             echo
             echo "渲染：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } > out/notes.md
-          FILES="out/$V/$V.mp4 out/$V/thumbnail.png out/$V/captions.srt out/$V/youtube.json"
+          FILES="out/$V/$V.mp4 out/$V/thumbnail.png out/$V/youtube.json"
+          [ -f "out/$V/captions.srt" ] && FILES="$FILES out/$V/captions.srt"
           if gh release view "$V" >/dev/null 2>&1; then
             gh release upload "$V" $FILES --clobber
             gh release edit "$V" --notes-file out/notes.md

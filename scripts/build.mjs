@@ -10,6 +10,17 @@ const VOICE_DELAY = 4 // 配音在场景开头晚 4 帧进来
 const TAIL = 0.45 // 每句话后面留的停顿（秒）
 
 const script = JSON.parse(await readFile(`videos/${video}/script.json`, 'utf8'))
+if (script.type === 'lyric') {
+  // 歌词视频：成片就是网站导出的 MP4，这里只出缩略图用的 props 和 youtube.json
+  const sf = JSON.parse(await readFile(`public/${video}/steps.json`, 'utf8'))
+  const shot = sf.steps[script.thumbnail?.shot || 'look']
+  const timeline = {fps: 30, totalFrames: 1, title: script.youtube.title, scenes: [], thumbnail: shot ? {lines: script.thumbnail.lines, shot: shot.file} : null}
+  await mkdir(`out/${video}`, {recursive: true})
+  await writeFile(`out/${video}/props.json`, JSON.stringify({timeline}))
+  await writeFile(`out/${video}/youtube.json`, JSON.stringify({...script.youtube, video_file: `${video}.mp4`, thumbnail_file: 'thumbnail.png', captions_file: null, privacy: 'public', made_for_kids: false}, null, 2))
+  console.log('lyric video: props + youtube.json')
+  process.exit(0)
+}
 const stepsFile = JSON.parse(await readFile(`public/${video}/steps.json`, 'utf8'))
 const steps = stepsFile.steps
 const voice = JSON.parse(await readFile(`public/${video}/voice/manifest.json`, 'utf8'))
