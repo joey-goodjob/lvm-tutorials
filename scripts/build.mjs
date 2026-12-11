@@ -29,7 +29,7 @@ for (const s of script.scenes) {
   const v = voice[s.id]
   let seconds = v ? v.duration + TAIL + VOICE_DELAY / FPS : s.hold || 2
   if (kind === 'clip') seconds = Math.max(seconds, s.clip.seconds)
-  if (kind === 'title' || kind === 'outro') seconds = Math.max(seconds, 3.2)
+  if (kind === 'title' || kind === 'outro' || kind === 'card') seconds = Math.max(seconds, 3.2)
   const frames = Math.max(Math.round(seconds * FPS), kind === 'shot' && s.target ? 64 : 45)
 
   const scene = {id: s.id, kind, from, frames, voice: v ? v.file : null, captions: []}
@@ -62,7 +62,7 @@ for (const s of script.scenes) {
     if (!existsSync(`public/${video}/${s.clip.src}`)) throw new Error(`缺成片 ${s.clip.src}`)
     scene.clip = {src: `${video}/${s.clip.src}`, startSec: s.clip.startSec, volume: s.clip.volume ?? 1}
   } else {
-    Object.assign(scene, {title: s.title, subtitle: s.subtitle})
+    Object.assign(scene, {title: s.title, subtitle: s.subtitle, steps: s.steps})
   }
   if (s.chapter) chapters.push({at: from / FPS, title: s.chapter})
   scenes.push(scene)

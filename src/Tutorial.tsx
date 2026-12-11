@@ -27,6 +27,7 @@ const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
       {scene.kind === 'shot' && <ShotView scene={scene} />}
       {scene.kind === 'clip' && <ClipView scene={scene} />}
       {(scene.kind === 'title' || scene.kind === 'outro') && <TitleView scene={scene} />}
+      {scene.kind === 'card' && <CardView scene={scene} />}
       {scene.voice && (
         <Sequence from={4}>
           <Audio src={staticFile(scene.voice)} />
@@ -123,7 +124,7 @@ const ClipView: React.FC<{scene: Scene}> = ({scene}) => {
   const c = scene.clip!
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(c.startSec * 30)} volume={c.volume} style={{width: 1920, height: 1080}} />
+      <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(c.startSec * 30)} volume={c.volume} style={{width: 1920, height: 1080, objectFit: 'contain'}} />
     </AbsoluteFill>
   )
 }
@@ -162,6 +163,29 @@ const TitleView: React.FC<{scene: Scene}> = ({scene}) => {
             {scene.subtitle}
           </div>
         )}
+      </div>
+    </AbsoluteFill>
+  )
+}
+
+// 说明卡片：标题 + 一步步出现的编号步骤
+const CardView: React.FC<{scene: Scene}> = ({scene}) => {
+  const f = useCurrentFrame()
+  const steps = scene.steps ?? []
+  const per = Math.max(12, Math.floor((scene.frames * 0.6) / Math.max(1, steps.length)))
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(1200px 700px at 50% 35%, #1b2236 0%, ${C.bg} 70%)`, color: C.ink, padding: '120px 220px', gap: 44}}>
+      <div style={{fontSize: 64, fontWeight: 800}}>{scene.title}</div>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 26}}>
+        {steps.map((t, i) => {
+          const a = interpolate(f, [8 + i * per, 20 + i * per], [0, 1], clamp)
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, opacity: a, transform: `translateX(${(1 - a) * 40}px)`}}>
+              <div style={{width: 72, height: 72, borderRadius: 36, background: C.accent, color: '#111', fontSize: 38, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{i + 1}</div>
+              <div style={{fontSize: 46, fontWeight: 600}}>{t}</div>
+            </div>
+          )
+        })}
       </div>
     </AbsoluteFill>
   )

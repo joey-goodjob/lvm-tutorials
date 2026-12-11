@@ -6,7 +6,7 @@ export type Caption = {from: number; frames: number; text: string} // 相对场�
 
 export type Scene = {
   id: string
-  kind: 'title' | 'shot' | 'clip' | 'outro'
+  kind: 'title' | 'shot' | 'clip' | 'outro' | 'card'
   from: number
   frames: number
   voice: string | null // public/ 下的路径
@@ -20,6 +20,8 @@ export type Scene = {
   // title / outro
   title?: string
   subtitle?: string
+  // card：标题 + 编号步骤
+  steps?: string[]
   // clip
   clip?: {src: string; startSec: number; volume: number}
 }

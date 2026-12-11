@@ -1,11 +1,12 @@
 // 第 1 条：How to Make a Lyric Video in 3 Minutes —— 上传 → 裁剪 → 生成 → 编辑器 → 导出 → 下载
-import {copyFile, writeFile} from 'node:fs/promises'
+import {writeFile} from 'node:fs/promises'
+import {seekToFirstLyric, tab, waitEditor} from '../../scripts/flows.mjs'
 import {BASE} from '../../scripts/lib.mjs'
 import {recorder} from '../../scripts/recorder.mjs'
+import {songFile} from '../../scripts/song.mjs'
 
 const VIDEO = '01-how-to-make'
-const SONG = 'out/Blue Ticket Stub.mp3'
-await copyFile(process.env.SONG_FILE || 'out/song.mp3', SONG)
+const SONG = await songFile()
 
 const r = await recorder(VIDEO)
 const {page, log} = r
@@ -55,10 +56,8 @@ try {
 }
 
 // 6. 等编辑器出来（Lyrics 标签页出现）
-const lyricsTab = page.getByRole('button', {name: 'Lyrics', exact: true}).first()
-await lyricsTab.waitFor({timeout: 600000})
-await page.waitForTimeout(4000)
-await page.mouse.click(480, 908) // 时间轴拖到 15 秒，预览里出现第一句歌词
+await waitEditor(page)
+await seekToFirstLyric(page) // 预览里出现第一句歌词
 await r.shot('editor', {
   preview: page.locator('video, canvas').first(),
   lyrics: page.getByText('Lyric', {exact: true}).first(),
@@ -68,17 +67,16 @@ await r.shot('editor', {
 // 7. 歌词：第一句和逐词时间
 await r.shot('lyrics', {
   scene: page.getByText(/^Scene 1/).first(),
-  word: page.locator('input[value="stub"]').first(),
 })
 
 // 8. 字体
-await page.getByRole('button', {name: 'Font', exact: true}).first().click()
+await tab(page, 'Font').click()
 await r.shot('font', {
   styles: page.getByText('Lyric style', {exact: true}).first(),
   typeface: page.getByText('Typeface', {exact: true}).first(),
 })
 // 9. 背景图
-await page.getByRole('button', {name: 'Picture', exact: true}).first().click()
+await tab(page, 'Picture').click()
 await r.shot('picture', {library: page.getByRole('button', {name: /Library/}).first()})
 // 点资料库第一行第一张（深色山景，歌词看得清）
 const libImgs = page.locator('button:has(img)')
@@ -110,7 +108,7 @@ await r.shot('exporting', {dialog: page.getByText('Preparing your video').first(
 await page.keyboard.press('Escape')
 
 // 12. 等导出完成，Exports 标签页下载
-await page.getByRole('button', {name: 'Exports', exact: true}).first().click()
+await tab(page, 'Exports').click()
 let href = null
 for (let i = 0; i < 80 && !href; i++) {
   const link = page.getByRole('link', {name: /^Download · Version/}).first()
