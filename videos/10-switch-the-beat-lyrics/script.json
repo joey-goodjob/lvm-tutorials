@@ -6,8 +6,10 @@
     "file": "Switch the Beat.mp3"
   },
   "look": {
-    "style": "Street poster",
-    "size": 60,
+    "style": "Neon pulse",
+    "typeface": "Bebas Neue",
+    "size": 68,
+    "glow": true,
     "picture": {
       "motion": true,
       "category": "Neon",

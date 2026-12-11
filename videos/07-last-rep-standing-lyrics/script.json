@@ -6,8 +6,10 @@
     "file": "Last Rep Standing.mp3"
   },
   "look": {
-    "style": "Brush impact",
-    "size": 62,
+    "style": "Neon pulse",
+    "typeface": "Oswald",
+    "size": 80,
+    "glow": true,
     "picture": {
       "motion": true,
       "category": "Smoke",
