@@ -99,7 +99,8 @@ export async function fillAgentCard(page, {lyrics, full, endSec}) {
   const sw = page.getByRole('switch', {name: 'Use the entire audio without trimming'})
   if (full && (await sw.getAttribute('aria-checked')) !== 'true') await sw.click()
   if (!full && endSec) {
-    const end = page.getByText('End time', {exact: true}).locator('xpath=following::input[1]')
+    const end = page.getByRole('button', {name: 'Decrease end time'}).last().locator('xpath=following::input[1]')
+    await end.scrollIntoViewIfNeeded()
     await end.click()
     await end.press('ControlOrMeta+a')
     await end.pressSequentially(String(endSec), {delay: 80})
