@@ -25,27 +25,9 @@ if (script.lyrics) {
     log('! 用自己的歌词失败，改用自动识别：', e.message.split('\n')[0])
   }
 }
-if (!projectId) projectId = await quickProject(page, {song: SONG})
+if (!projectId) projectId = await quickProject(page, {song: SONG, startSec: song.startSec ?? null})
 log('project', projectId)
 if (script.fixes) await fixWords(page, script.fixes, {log}) // 自动识别听错的词
-// 第一句太长（比如开头一大段重复的口号被识别成一句）：只留前 N 个词，其余删掉
-if (script.capFirstScene) await safe('capFirstScene', async () => {
-  await tab(page, 'Lyrics').click()
-  for (let i = 0; i < 80; i++) {
-    const inputs = page.locator('input[aria-label$=" text"]')
-    const n = await inputs.count()
-    if (n <= script.capFirstScene) break
-    const label = await inputs.nth(n - 1).getAttribute('aria-label')
-    const word = label.replace(/ text$/, '')
-    await page.locator(`button[aria-label="${word.replace(/"/g, '\\"')} actions"]`).last().click()
-    await page.getByRole('button', {name: 'Delete word'}).last().click()
-    await page.waitForTimeout(300)
-  }
-  const save = page.getByRole('button', {name: 'Save', exact: true})
-  if (await save.isEnabled().catch(() => false)) await save.click()
-  await page.waitForTimeout(1500)
-  log('first scene capped to', script.capFirstScene, 'words')
-})
 const firstLyricSec = await seekToFirstLyric(page)
 
 if (look.style) await safe('style', async () => {

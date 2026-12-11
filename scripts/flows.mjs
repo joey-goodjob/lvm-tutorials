@@ -48,10 +48,11 @@ export async function seekToFirstLyric(page) {
 }
 
 // 创作页：上传 → （可选）截到 endSec 秒 → 生成 → 等编辑器。不截图。
-export async function quickProject(page, {song, endSec = null}) {
+export async function quickProject(page, {song, endSec = null, startSec = null}) {
   await page.goto(`${BASE}/create`, {waitUntil: 'networkidle'})
   await page.locator('input[type=file]').first().setInputFiles(song)
   await page.getByRole('heading', {name: 'Song uploaded'}).waitFor({timeout: 180000})
+  if (startSec) await setStart(page, startSec)
   if (endSec) await setEnd(page, endSec)
   const gen = page.getByRole('button', {name: /^Generate/})
   await waitEnabled(page, gen)
@@ -61,6 +62,15 @@ export async function quickProject(page, {song, endSec = null}) {
   const id = projectIdFromUrl(page.url())
   await waitEditor(page)
   return id
+}
+
+export async function setStart(page, startSec) {
+  const start = page.locator('label:has-text("Start") input')
+  await start.click()
+  await start.press('ControlOrMeta+a')
+  await start.pressSequentially(String(startSec), {delay: 80})
+  await start.press('Tab')
+  await page.waitForTimeout(800)
 }
 
 export async function setEnd(page, endSec) {

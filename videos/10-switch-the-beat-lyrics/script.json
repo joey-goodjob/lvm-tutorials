@@ -3,7 +3,8 @@
   "type": "lyric",
   "song": {
     "url": "https://github.com/joey-goodjob/lvm-tutorials/releases/download/songs/switch-the-beat.mp3",
-    "file": "Switch the Beat.mp3"
+    "file": "Switch the Beat.mp3",
+    "startSec": 14
   },
   "look": {
     "style": "Neon pulse",
@@ -41,6 +42,5 @@
       "(lyrics)"
     ],
     "shot": "look"
-  },
-  "capFirstScene": 8
+  }
 }
