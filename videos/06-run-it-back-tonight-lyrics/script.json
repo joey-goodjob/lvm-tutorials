@@ -5,7 +5,6 @@
     "url": "https://github.com/joey-goodjob/lvm-tutorials/releases/download/songs/run-it-back-tonight-b.mp3",
     "file": "Run It Back Tonight.mp3"
   },
-  "lyrics": "Woke up with the city humming in my chest\nLaces tight, I'm leaving all the rest\nEvery red light turning into green\nFeels like I'm the main thing in the scene\nTurn it up, turn it up, let it shake the floor\nHands up high, we were made for more\nWe run it back tonight, we run it back tonight\nUnder the golden lights, we're burning bright\nEvery heartbeat louder than the crowd\nWe run it back tonight, singing out loud\nYesterday was heavy, now it's gone\nGot a fire in my lungs and a brand new song\nStrangers turning into friends\nThis is where the old story ends\nTurn it up, turn it up, let it shake the floor\nHands up high, we were made for more\nWe run it back tonight, we run it back tonight\nUnder the golden lights, we're burning bright\nEvery heartbeat louder than the crowd\nWe run it back tonight, singing out loud\nSinging out loud, singing out loud\nWe run it back tonight",
   "look": {
     "style": "Kinetic Type",
     "picture": {
@@ -38,5 +37,8 @@
       "(lyrics)"
     ],
     "shot": "look"
+  },
+  "fixes": {
+    "tied": "tight"
   }
 }

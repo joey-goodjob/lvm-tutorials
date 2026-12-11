@@ -1,45 +1,124 @@
 {
   "id": "03-your-own-lyrics-fix-timing",
   "youtube": {
-    "title": "Use Your Own Lyrics in a Lyric Video (and Fix the Timing Word by Word)",
-    "description": "Auto transcription is fast, but it can mishear words. Here's how to paste your exact lyrics in LyricVideoMaker's Lyric video Agent so every word, spelling and line break stays as you wrote it, then fine-tune the timing word by word and download LRC or SRT files.\n\nTry it free: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=tutorial-03\n\nWhat you'll learn:\n- Auto lyrics vs your own lyrics: when to use each\n- Paste your lyrics in the Lyric video Agent\n- Choose \"Use my provided lyrics\"\n- Nudge word timing and fix typos\n- Download lyrics as TXT, LRC or SRT\n\nSong in this video: \"Run It Back Tonight\", an original song made for this channel.",
-    "tags": ["lyric video", "add lyrics to song", "sync lyrics to music", "lyrics timing", "lrc generator", "srt lyrics", "lyric video maker", "lyricvideomaker", "paste lyrics", "lyrics transcription"],
+    "title": "How to Fix Lyrics and Timing in a Lyric Video (Word by Word)",
+    "description": "Auto-transcribed lyrics are fast, but sometimes a word is misheard or lands a little early or late. Here's how to fix any word and fine-tune the timing word by word in LyricVideoMaker, then download your synced lyrics as LRC or SRT.\n\nTry it free: https://lyricvideomaker.app/?utm_source=youtube&utm_medium=video&utm_campaign=tutorial-03\n\nWhat you'll learn:\n- Find and fix a misheard word\n- Play a line to check it\n- Nudge a word's start and end time\n- Save, and move line by line\n- Check every line on the timeline\n- Download lyrics as TXT, LRC or SRT\n\nSong in this video: \"Run It Back Tonight\", an original song made for this channel.",
+    "tags": [
+      "fix lyrics timing",
+      "sync lyrics to music",
+      "lyric video editor",
+      "lyrics timing",
+      "lrc generator",
+      "srt lyrics",
+      "lyric video maker",
+      "lyricvideomaker",
+      "edit lyric video",
+      "word by word lyrics"
+    ],
     "category": "Howto & Style",
     "language": "en"
   },
-  "thumbnail": {"lines": ["YOUR LYRICS,", "PERFECTLY", "synced word by word"], "shot": "editor", "fallbackShot": "play"},
+  "thumbnail": {
+    "lines": [
+      "FIX YOUR",
+      "LYRICS",
+      "word-by-word timing"
+    ],
+    "shot": "fixed",
+    "fallbackShot": "editor"
+  },
   "scenes": [
-    {"id": "intro", "kind": "title", "title": "Your Own Lyrics + Perfect Timing", "subtitle": "Auto lyrics vs your lyrics · Fix timing · LRC & SRT", "chapter": "Auto vs your own lyrics",
-     "say": "LyricVideoMaker can write your lyrics for you, or use the exact lyrics you already have. Here's when to use each, and how to fix timing."},
-    {"id": "compare", "kind": "card", "title": "Two ways to get lyrics", "steps": ["Auto: we transcribe the vocals for you", "Your own: paste lyrics, we time every word", "Your own = exact spelling and line breaks"],
-     "say": "On the Create page, lyrics are transcribed automatically. That's quick, but it can mishear a word, like tied instead of tight. If you want your exact words, use your own lyrics."},
-    {"id": "agent-link", "shot": "create", "target": "agent", "zoom": 1.5, "chapter": "Paste your lyrics",
-     "say": "Open the Lyric video Agent from the sidebar."},
-    {"id": "attach", "shot": "agent", "target": "add", "zoom": 1.4,
-     "say": "Click the plus button to attach your song."},
-    {"id": "paste", "shot": "agent-filled", "target": "box", "zoom": 1.25, "click": false,
-     "say": "Then paste your lyrics into the message, and send."},
-    {"id": "source", "shot": "card-source", "target": "source", "zoom": 1.35,
-     "say": "In the confirmation card, set Lyric source to Use my provided lyrics."},
-    {"id": "lyrics-box", "shot": "card-source", "target": "lyricsBox", "zoom": 1.25, "click": false,
-     "say": "Check that this box holds only the sung lyrics, in order. No titles, no notes."},
-    {"id": "confirm", "shot": "card-confirm", "target": "confirm", "zoom": 1.35,
-     "say": "Then click Confirm generation."},
-    {"id": "editor", "shot": "editor", "target": "scene", "zoom": 1.2, "click": false, "chapter": "Fix the timing",
-     "say": "Your lyrics come back exactly as written, timed word by word."},
-    {"id": "play", "shot": "play", "target": "play", "zoom": 1.4,
-     "say": "Press play to hear the current line."},
-    {"id": "chips", "shot": "chips", "target": "chip", "zoom": 1.4, "click": false,
-     "say": "Each word is a block on the waveform. If one comes in early or late,"},
-    {"id": "nudge", "shot": "nudge", "target": "inc", "zoom": 1.45,
-     "say": "nudge its start or end with the arrows."},
-    {"id": "edit", "shot": "edit", "target": "text", "zoom": 1.4, "click": false,
-     "say": "To fix a typo, just type in the word's box."},
-    {"id": "save", "shot": "save", "target": "saveNext", "zoom": 1.4,
-     "say": "Then click Save, or Save and Next to move on to the next line."},
-    {"id": "lrc", "shot": "lrc", "target": "lrc", "zoom": 1.35, "optional": true, "chapter": "Download LRC and SRT",
-     "say": "Need the lyrics as a file? Download TXT, LRC, or SRT, right from here."},
-    {"id": "outro", "kind": "outro", "title": "Your words. Perfectly in time.", "subtitle": "lyricvideomaker.app",
-     "say": "Try it free at lyricvideomaker dot app. The link is in the description."}
+    {
+      "id": "intro",
+      "kind": "title",
+      "title": "Fix Lyrics & Timing, Word by Word",
+      "subtitle": "Fix misheard words · Nudge timing · LRC & SRT",
+      "chapter": "Fix a misheard word",
+      "say": "Auto lyrics are fast, but sometimes a word is misheard, or lands a little early. Here's how to fix both."
+    },
+    {
+      "id": "editor",
+      "shot": "editor",
+      "target": "scene",
+      "zoom": 1.25,
+      "click": false,
+      "say": "Open your project. The Lyrics tab shows one line at a time, with every word and its timing."
+    },
+    {
+      "id": "next",
+      "shot": "next",
+      "target": "next",
+      "zoom": 1.45,
+      "say": "Use the arrows to move between lines."
+    },
+    {
+      "id": "wrong",
+      "shot": "wrong",
+      "target": "word",
+      "zoom": 1.35,
+      "click": false,
+      "say": "Here, the singer says tight, but it was transcribed as tied."
+    },
+    {
+      "id": "fixed",
+      "shot": "fixed",
+      "target": "word",
+      "zoom": 1.35,
+      "say": "Click the word and type the fix. The timing stays the same."
+    },
+    {
+      "id": "play",
+      "shot": "play",
+      "target": "play",
+      "zoom": 1.4,
+      "chapter": "Fix the timing",
+      "say": "Press play to hear the line."
+    },
+    {
+      "id": "chips",
+      "shot": "chips",
+      "target": "chip",
+      "zoom": 1.4,
+      "click": false,
+      "say": "Each word is a block on the waveform. If one comes in early or late,"
+    },
+    {
+      "id": "nudge",
+      "shot": "nudge",
+      "target": "inc",
+      "zoom": 1.45,
+      "say": "nudge its start or end with the arrows."
+    },
+    {
+      "id": "save",
+      "shot": "save",
+      "target": "saveNext",
+      "zoom": 1.4,
+      "say": "Then click Save, or Save and Next to move on to the next line."
+    },
+    {
+      "id": "timeline",
+      "shot": "timeline",
+      "target": "track",
+      "zoom": 1.1,
+      "click": false,
+      "say": "Every line also sits on the timeline at the bottom, so you can check the whole song at a glance."
+    },
+    {
+      "id": "lrc",
+      "shot": "lrc",
+      "target": "lrc",
+      "zoom": 1.35,
+      "optional": true,
+      "chapter": "Download LRC and SRT",
+      "say": "Need the lyrics as a file? Download TXT, LRC, or SRT, right from here."
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "title": "Every word. Right on time.",
+      "subtitle": "lyricvideomaker.app",
+      "say": "Try it free at lyricvideomaker dot app. The link is in the description."
+    }
   ]
 }

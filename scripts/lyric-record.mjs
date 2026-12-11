@@ -1,7 +1,7 @@
 // 歌词视频：整首歌 → 生成（有歌词就用 Agent 的"用我的歌词"，否则自动识别）→ 套样式和背景 → 导出 → 下载成片
 // 用法：node scripts/lyric-record.mjs <视频>
 import {readFile, writeFile} from 'node:fs/promises'
-import {agentProject, exportAndDownload, quickProject, seekToFirstLyric, tab} from './flows.mjs'
+import {agentProject, exportAndDownload, fixWords, quickProject, seekToFirstLyric, tab} from './flows.mjs'
 import {PREVIEW_BOX, recorder} from './recorder.mjs'
 
 const VIDEO = process.argv[2]
@@ -27,6 +27,7 @@ if (script.lyrics) {
 }
 if (!projectId) projectId = await quickProject(page, {song: SONG})
 log('project', projectId)
+if (script.fixes) await fixWords(page, script.fixes, {log}) // 自动识别听错的词
 const firstLyricSec = await seekToFirstLyric(page)
 
 if (look.style) await safe('style', async () => {
