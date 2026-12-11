@@ -6,8 +6,12 @@
     "file": "Run It Back Tonight.mp3"
   },
   "look": {
-    "style": "Kinetic Type",
+    "style": "Neon pulse",
+    "typeface": "Bebas Neue",
+    "size": 92,
+    "glow": true,
     "picture": {
+      "motion": true,
       "category": "Neon",
       "index": 0
     }

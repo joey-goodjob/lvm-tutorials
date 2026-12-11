@@ -41,6 +41,14 @@ if (look.typeface) await safe('typeface', async () => {
   await page.getByRole('button', {name: 'Typeface'}).click()
   await page.getByRole('option', {name: look.typeface}).first().click()
 })
+if (look.size) await safe('size', async () => {
+  const sz = page.locator('input[aria-label="Size value"]').first()
+  await sz.scrollIntoViewIfNeeded()
+  await sz.click()
+  await sz.press('ControlOrMeta+a')
+  await sz.pressSequentially(String(look.size), {delay: 60})
+  await sz.press('Enter')
+})
 if (look.glow) await safe('glow', async () => {
   const g = page.locator('button[aria-label="Glow"]').first()
   await g.scrollIntoViewIfNeeded()
