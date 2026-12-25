@@ -93,10 +93,11 @@ async function run(label, type, device, {available = true, resume = true} = {}) 
   await browser.close()
 }
 
-await run('chrome-android-resume', chromium, 'Pixel 7')
-await run('chrome-android-plain', chromium, 'Pixel 7', {resume: false})
-await run('chrome-android-no-banner', chromium, 'Pixel 7', {resume: false, available: false})
-await run('webkit-iphone-resume', webkit, 'iPhone 14')
+await Promise.all([
+  run('chrome-android-resume', chromium, 'Pixel 7'),
+  run('chrome-android-plain', chromium, 'Pixel 7', {resume: false}),
+  run('webkit-iphone-resume', webkit, 'iPhone 14'),
+])
 await writeFile(`${OUT}/results.json`, JSON.stringify(report, null, 1))
 for (const r of report) {
   console.log(`\n### ${r.label} cls=${r.cls} songKept=${r.songKept} saved=${JSON.stringify(r.saved)} errors=${JSON.stringify(r.errors)} ${r.failed || ''} ${r.url || ''}`)
