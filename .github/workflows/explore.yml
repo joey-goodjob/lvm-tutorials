@@ -10,6 +10,9 @@ on:
       project_id:
         description: 'explore3 用：已有项目 id'
         default: ''
+      base_url:
+        description: '要测的站点，默认线上正式站'
+        default: ''
 
 jobs:
   explore:
@@ -21,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - name: Download song
         run: mkdir -p out && curl -sfL "$SONG_URL" -o out/song.mp3 && ls -l out/song.mp3
         env:
@@ -32,6 +35,7 @@ jobs:
           LVM_TEST_PASSWORD: ${{ secrets.LVM_TEST_PASSWORD }}
           SONG_FILE: out/song.mp3
           PROJECT_ID: ${{ inputs.project_id }}
+          LVM_BASE: ${{ inputs.base_url }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
