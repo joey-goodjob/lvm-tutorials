@@ -43,6 +43,8 @@ for (const size of ['desktop', 'mobile']) {
     await trigger.waitFor()
     const no = page.getByRole('button', {name: 'No thanks'})
     if (await no.isVisible().catch(() => false)) await no.click()
+    check(`${size} 顶栏没有去水印按钮`, (await page.locator('header.top-nav-bar').getByText('Remove watermark').count()) === 0)
+    await page.screenshot({path: `${OUT}/editor-${size}.png`})
     await trigger.click()
     const dialog = page.getByRole('dialog').filter({hasText: '5-song pack'})
     await dialog.waitFor()
